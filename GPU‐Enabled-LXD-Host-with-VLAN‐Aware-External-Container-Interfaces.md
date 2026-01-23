@@ -225,7 +225,21 @@ sudo netfilter-persistent reload
 
 ```
 
-### 9. Container Internal Setup (Nested Docker & GPU)
+### 9. Check and adjust routing
+
+*Goal: Understand and correct any routing issue preventing the host to forward correctly the packets to the container*
+
+#### A. Check the routing table
+
+```bash
+ip route get IP_ADDRESS 
+```
+
+You should check the interface used by the host to forward the traffic over is correct. If not, correct the routing by adding explicit routes of adjusting the host IP.
+
+You will also want to check the chain of interfaces is accepting packets and ensure no MAC filtering is operated or that promiscuous flags are set correctly.
+
+### 10. Container Internal Setup (Nested Docker & GPU)
 
 *Goal: Configure the guest OS to run Docker and utilize the passed-through GPU. While the drivers are on the host, the Container Toolkit and Docker daemon must be installed inside the guest. This is optional and renders optional the previous security nesting configuration.*
 
