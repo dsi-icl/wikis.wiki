@@ -1,5 +1,6 @@
 ## Documentation: GPU-Enabled LXD Host with VLAN-Aware Containers
 _Modeling new CPG experimental_
+(For the landmark project temporary setting, go here [Jump to "Landmark"](#landmark))
 
 ### 1. Context and Architecture
 
@@ -325,3 +326,11 @@ docker run --rm --gpus all ubuntu nvidia-smi
 ```
 
 **Success:** You should see the standard NVIDIA SMI table outputting the GPU details (e.g., Tesla V100/A100) inside this nested Docker container.
+
+
+
+
+## Landmark
+
+Github wiki update on the specifics. 
+Add Eugene's ssh key to the container
