@@ -150,6 +150,8 @@ lxc restart model-ptcns
 ```bash
 # 1. Enable Nesting (Allows container to manage cgroups/namespaces)
 lxc config set model-ptcns security.nesting=true
+lxc config set model-ptcns nvidia.runtime=true
+lxc config set model-ptcns nvidia.driver.capabilities="all"
 
 # 2. Add NVIDIA Container Toolkit Repo (Host Side)
 # (Helpful for host-side tools, though critical installation happens *inside* the container later)
