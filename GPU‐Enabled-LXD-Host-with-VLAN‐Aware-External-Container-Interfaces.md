@@ -334,5 +334,53 @@ docker run --rm --gpus all ubuntu nvidia-smi
 
 ## Landmark
 
-Github wiki update on the specifics. 
-Add Eugene's ssh key to the container
+This project is set out to provide temporary access to H100 GPU at an illusion of 4 standalone L4 GPUs using MIG.
+
+The additional setting required are splitting GPU into desired splits. There are profile you can choose by running: 
+```
+nvidia-smi mig -lgi
+```
+
+Then choose the right split for the application, and do the splits with: 
+```
+sudo nvidia-smi mig -cgi 15,15,15,15 -C
+```
+Now, the details of each splits can be seen with; 
+```
+nvidia-smi -L
+```
+
+
+Before adding MIG, container needs to be stopped, `nvidia-container-toolkit` needs to be installed on the host machine: 
+```
+lxc stop mig1
+
+# Download the GPG key
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+
+curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+  sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] #g' | \
+  sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+sudo apt update
+sudo apt install -y nvidia-container-toolkit
+```
+
+
+Next, MIG device should be added into each container with: 
+```
+lxc config device add mig1 gpu0 gpu gputype=mig mig.uuid=<MIG-UUID-HERE>
+lxc config set mig1 nvidia.runtime true
+
+# if container still can't find the slice of GPU, add this 
+lxc config device set mig1 gpu0 pci=<pci-of-GPU>
+
+lxc restart mig1
+```
+
+Finally, check if container can actually see GPU by: 
+```
+lxc exec mig1 -- nvidia-smi
+```
+You should see the standard NVIDIA SMI table outputting the GPU details (e.g., Tesla V100/A100) inside this nested Docker container.
+
