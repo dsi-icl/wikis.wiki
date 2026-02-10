@@ -1,6 +1,6 @@
 ## Documentation: GPU-Enabled LXD Host with VLAN-Aware Containers
 _Modeling new CPG experimental_
-(For the landmark project temporary setting, go here [Jump to "Landmark"](#landmark))
+(For the landmark project temporary setting, go here [Jump to "MIG"](#mig))
 
 ### 1. Context and Architecture
 
@@ -332,7 +332,7 @@ docker run --rm --gpus all ubuntu nvidia-smi
 
 
 
-## Landmark
+## MIG
 
 This project is set out to provide temporary access to H100 GPU at an illusion of 4 standalone L4 GPUs using MIG.
 
@@ -349,7 +349,6 @@ Now, the details of each splits can be seen with;
 ```
 nvidia-smi -L
 ```
-
 
 Before adding MIG, container needs to be stopped, `nvidia-container-toolkit` needs to be installed on the host machine: 
 ```
