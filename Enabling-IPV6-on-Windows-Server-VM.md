@@ -1,5 +1,5 @@
 While creating the machine, Openstack gives the machine an IPV6. Windows sees that and randomise its own ip according to the given ip. Hence, we need to actively disable that behaviour and let the machine just use the given ip. 
-```
+```powershell
 Set-NetIPv6Protocol -RandomizeIdentifiers Disabled
 Set-NetIPv6Protocol -UseTemporaryAddresses Disabled
 netsh interface ipv6 set global randomizeidentifiers=disabled store=active
