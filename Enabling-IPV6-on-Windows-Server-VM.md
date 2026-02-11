@@ -14,6 +14,7 @@ Just for the sake of documenting, here is the step to inject administrator keys.
 Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'
 Add-WindowsCapability -Online -Name OpenSSH.client~~~~0.0.1.0 (optional)
 Add-WindowsCapability -Online -Name OpenSSH.server~~~~0.0.1.0
+Start-Service sshd
 Set-Service -Name sshd -StartupType 'Automatic'
 # 4. Create the specific Firewall Rule
 New-NetFirewallRule -Name sshd `
@@ -35,3 +36,4 @@ icacls $file /grant "Administrator:(F)"
 
 # 8. Restart service to apply all changes
 Restart-Service sshd
+```
