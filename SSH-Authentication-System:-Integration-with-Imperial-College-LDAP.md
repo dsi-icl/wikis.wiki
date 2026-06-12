@@ -91,6 +91,8 @@ sudo systemctl enable sssd
 sudo pam-auth-update --enable mkhomedir
 ```
 
+* After this, user can ssh with `ssh <username>@<server-hostname-or-ip>`
+
 
 3\. Administrative Cheat Sheet
 ------------------------------
