@@ -1,7 +1,7 @@
 1\. System Overview
 -------------------
 
-To integrate LDAP authentication, this server uses **SSSD (System Security Services Daemon)** to federate authentication.
+To integrate LDAP authentication, one can use **SSSD (System Security Services Daemon)** to federate authentication.
 
 Instead of generating local system passwords or managing complex SSH public/private key pairs for every client, users authenticate securely using their standard **Imperial College London network credentials**.
 
