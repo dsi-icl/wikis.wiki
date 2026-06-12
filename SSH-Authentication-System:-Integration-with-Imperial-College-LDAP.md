@@ -88,7 +88,7 @@ sudo systemctl enable sssd
 
 * Finally, make sure to enable home directory creation
 ```
-pam-auth-update --enable mkhomedir
+sudo pam-auth-update --enable mkhomedir
 ```
 
 
