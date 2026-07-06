@@ -68,8 +68,9 @@ nvidia-smi
 *Goal: Initialize LXD v6 and launch the target container.*
 
 ```bash
-# 1. Refresh LXD to the 6.0 Stable channel
-sudo snap refresh lxd --channel=6.0/stable
+# 1. Refresh or install LXD to the 6.0 Stable channel
+sudo snap install lxd --channel=6/stable
+sudo snap refresh lxd --channel=6/stable
 
 # 2. Initialize LXD
 # (Interactive: Choose ZFS/Btrfs for storage and configure a default management bridge)
@@ -99,7 +100,11 @@ lxc config device add model-ptcns gpu1 gpu id=1
 
 *Goal: Attach the container to VLAN 22 using a public static IP and enforce strict anti-spoofing.*
 
-**Prerequisite:** The host must have a bridge interface (e.g., `br22`) configured in Netplan corresponding to VLAN 22.
+**Prerequisite:** The host must have a bridge interface (e.g., `br22`) configured in Netplan corresponding to VLAN 22. BRNetFliter must also be enabled.
+
+```bash
+echo "br_netfilter" | sudo tee /etc/modules-load.d/br_netfilter.conf
+```
 
 #### A. Device Attachment & Security
 
